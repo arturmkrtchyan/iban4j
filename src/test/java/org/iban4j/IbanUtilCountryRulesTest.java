@@ -61,6 +61,20 @@ public class IbanUtilCountryRulesTest {
     }
 
     @Test
+    public void testDutchIbanDoesNotHaveToPassElevenTest() {
+        // The account number 0417164500 fails the former Dutch eleven test (mod 11).
+        String iban = "NL26ABNA0417164500";
+        ValidationConfig config = ValidationConfig.builder().enableCountryRules(true).build();
+
+        assertTrue(IbanUtil.isValidWithCountryRules(iban));
+        assertDoesNotThrow(() -> IbanUtil.validateWithCountryRules(iban));
+        assertTrue(IbanUtil.isValid(iban, config));
+
+        // The check digits of the IBAN itself are still verified.
+        assertFalse(IbanUtil.isValidWithCountryRules("NL27ABNA0417164500"));
+    }
+
+    @Test
     public void testComparisonBetweenBasicAndCountryRulesValidation() {
         String ibanWithInvalidNationalCheckDigit = "PT52000201231234567850154";
 
