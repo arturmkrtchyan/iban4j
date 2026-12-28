@@ -12,7 +12,6 @@ import org.iban4j.countryrules.algorithms.FrNationalCheckDigit;
 import org.iban4j.countryrules.algorithms.ItNationalCheckDigit;
 import org.iban4j.countryrules.algorithms.MeNationalCheckDigit;
 import org.iban4j.countryrules.algorithms.MkNationalCheckDigit;
-import org.iban4j.countryrules.algorithms.NlNationalCheckDigit;
 import org.iban4j.countryrules.algorithms.NoNationalCheckDigit;
 import org.iban4j.countryrules.algorithms.PtNationalCheckDigit;
 import org.iban4j.countryrules.algorithms.RsNationalCheckDigit;
@@ -68,7 +67,6 @@ public final class CountryRulesRegistry {
               new ItNationalCheckDigit(),
               new MkNationalCheckDigit(),
               new MeNationalCheckDigit(),
-              new NlNationalCheckDigit(),
               new NoNationalCheckDigit(),
               new PtNationalCheckDigit(),
               new RsNationalCheckDigit(),
