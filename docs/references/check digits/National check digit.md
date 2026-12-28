@@ -182,7 +182,10 @@ The check digits are calculated according to the ISO 7604-MOD 97-10 over the ent
 
 ## Netherlands
 
-**Check algorithm**  
+**Not applied by default.** Since 1 July 2020, new Dutch IBANs no longer have to pass this check, and the Dutch Payments Association asks not to use it any more:
+https://www.betaalvereniging.nl/en/news/rules-creating-assigning-dutch-ibans-july-2020/
+
+**Check algorithm (account numbers issued before 1 July 2020)**  
 All financial institutions apply a modulus-based algorithm for validating their accounts, except for the Postbank.
 If the first 3 digits of the account are zeros or if the account number is composed of 7 or less digits, it concerns a Postbank account for which no validation is possible.
 The accounts held at financial institutions are validated as follows:
