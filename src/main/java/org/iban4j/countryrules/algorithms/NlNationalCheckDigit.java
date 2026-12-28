@@ -4,7 +4,15 @@ import org.iban4j.CountryCode;
 import org.iban4j.Iban;
 import org.iban4j.countryrules.CountryRulesAlgorithm;
 
-/** Netherlands: Mod 11 with weights 10..1 on account number; allow Postbank starting with 000. */
+/**
+ * Netherlands: Mod 11 with weights 10..1 on account number; allow Postbank starting with 000.
+ *
+ * <p>This rule is not registered by default. Since 1 July 2020, new Dutch IBANs no longer have
+ * to pass it, so a valid IBAN can fail this check.
+ *
+ * @see <a href="https://www.betaalvereniging.nl/en/news/rules-creating-assigning-dutch-ibans-july-2020/">
+ *     Dutch Payments Association: Rules for creating and assigning Dutch IBANs</a>
+ */
 public final class NlNationalCheckDigit implements CountryRulesAlgorithm {
   /**
    * Created instance of Netherlands national check digit validator
